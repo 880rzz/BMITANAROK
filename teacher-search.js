@@ -1,24 +1,339 @@
-(function(){'use strict';
-function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot',"'":'&#39;'}[c]})}
-function slugText(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
-function teacherCards(){return Array.from(document.querySelectorAll('.teacher-card')).map(function(a){return {name:(a.querySelector('b')||{}).textContent||'',href:a.getAttribute('href')||'',text:a.textContent||''}})}
-function icon(k){var defs=window.BMI_AREA_ICONS&&window.BMI_AREA_ICONS.definitions;var x=defs&&defs[k];if(!x)return '';return '<span class="ts-icon" aria-hidden="true"><svg viewBox="0 0 24 24">'+x[1]+'</svg></span>'}
-function cleanTeacherNames(raw){return String(raw||'').replace(/\([^)]*\)/g,' ').split(/\s+és\s+|\s*;\s*|\s*\/\s*/).map(function(x){return x.replace(/,.*$/,'').trim()}).filter(Boolean)}
-function mapsUrl(address){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(String(address||'').trim())}
-var CATEGORIES=[];
-function refreshCategories(){var cfg=window.BMI_FINDER||{};CATEGORIES=(cfg.categories6&&cfg.categories6.length?cfg.categories6:(window.BMI_PROGRAM_TAXONOMY&&window.BMI_PROGRAM_TAXONOMY.categories)||[]).slice()}
-function programCategory(p){return p&&p.primaryCategory6||((window.BMI_PROGRAM_TAXONOMY&&window.BMI_PROGRAM_TAXONOMY.classify)?window.BMI_PROGRAM_TAXONOMY.classify(p):'nyelv')}
-function teacherMatchesProgram(t,p){var raw=[p.teacher,p.teacherContact].filter(Boolean).join(' és '),declared=cleanTeacherNames(raw),tn=slugText(t.name);return declared.some(function(n){var nn=slugText(n);return nn&&(tn.indexOf(nn)>=0||nn.indexOf(tn)>=0)})}
-function removeLegacyProfilePrograms(){document.querySelectorAll('article.profile .programs').forEach(function(el){el.remove()})}
-function removePartnerProgramsVisualBlock(){Array.from(document.querySelectorAll('section')).forEach(function(sec){var txt=slugText(sec.textContent||'');if(txt.indexOf('partnerprogramjaink egy helyen')>=0||txt.indexOf('bmi partner programok')>=0)sec.remove()})}
-function syncProfileProgramLinks(cfg,teachers){teachers.forEach(function(t){if(!t.href||t.href.charAt(0)!=='#')return;var profile=document.querySelector(t.href);if(!profile)return;var programs=cfg.programs.filter(function(p){return teacherMatchesProgram(t,p)});if(!programs.length)return;var title=profile.querySelector('.profile-title')||profile.querySelector('.profile-head')||profile;var box=title.querySelector('.program-links');if(!box){box=document.createElement('div');box.className='program-links';box.innerHTML='<strong>Kapcsolódó program'+(programs.length>1?'ok':'')+'</strong><div class="program-link-list"></div>';title.appendChild(box)}var strong=box.querySelector('strong');if(strong)strong.textContent='Kapcsolódó program'+(programs.length>1?'ok':'');var list=box.querySelector('.program-link-list');if(!list){list=document.createElement('div');list.className='program-link-list';box.appendChild(list)}list.innerHTML='';programs.forEach(function(p){if(!p.url)return;var a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener';a.textContent=p.name;list.appendChild(a)})})}
-function setProfileOpen(profile,open){profile.classList.toggle('bmi-profile-collapsed',!open);var head=profile.querySelector('.profile-head');if(head)head.setAttribute('aria-expanded',open?'true':'false')}
-function setupProfileAccordions(){document.querySelectorAll('article.profile').forEach(function(profile){var head=profile.querySelector('.profile-head');if(!head||head.dataset.accordionReady)return;head.dataset.accordionReady='1';head.setAttribute('role','button');head.setAttribute('tabindex','0');head.setAttribute('aria-expanded','false');var marker=document.createElement('span');marker.className='bmi-accordion-marker';marker.setAttribute('aria-hidden','true');marker.textContent='+';var markerHost=profile.querySelector('.profile-title')||head;markerHost.appendChild(marker);function toggle(e){if(e&&e.target&&e.target.closest&&e.target.closest('a,button'))return;setProfileOpen(profile,profile.classList.contains('bmi-profile-collapsed'))}head.addEventListener('click',toggle);head.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(e)}});setProfileOpen(profile,false)});function openHash(){var id=decodeURIComponent(location.hash||'').replace(/^#/,'');if(!id)return;var profile=document.getElementById(id);if(profile&&profile.matches('article.profile')){setProfileOpen(profile,true);openTeacherIndex();setTimeout(function(){profile.scrollIntoView({block:'start'})},0)}}openHash();window.addEventListener('hashchange',openHash)}
-function setupFinderAccordion(sec){var head=sec&&sec.querySelector('.ts-head');if(!head||head.dataset.accordionReady)return;head.dataset.accordionReady='1';head.setAttribute('role','button');head.setAttribute('tabindex','0');head.setAttribute('aria-expanded','false');var marker=document.createElement('span');marker.className='bmi-accordion-marker';marker.setAttribute('aria-hidden','true');marker.textContent='+';head.appendChild(marker);sec.classList.add('bmi-finder-collapsed');function toggle(e){if(e&&e.target&&e.target.closest&&e.target.closest('a,button'))return;var open=sec.classList.contains('bmi-finder-collapsed');sec.classList.toggle('bmi-finder-collapsed',!open);head.setAttribute('aria-expanded',open?'true':'false')}head.addEventListener('click',toggle);head.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(e)}})}
-var teacherIndexSection=null;
-function openTeacherIndex(){if(!teacherIndexSection)return;teacherIndexSection.classList.remove('bmi-teacher-index-collapsed');var h=teacherIndexSection.querySelector('.bmi-teacher-index-toggle');if(h)h.setAttribute('aria-expanded','true');var b=teacherIndexSection.querySelector('.bmi-index-marker');if(b)b.setAttribute('aria-expanded','true')}
-function setupTeacherIndexAccordion(){var sec=document.querySelector('.index#tanarok,.index[id="tanarok"],section.index');if(!sec)return;teacherIndexSection=sec;if(sec.dataset.accordionReady)return;sec.dataset.accordionReady='1';var heading=sec.querySelector('h2,h3,.section-title,.index-title');if(!heading){heading=document.createElement('div');heading.textContent='Összes tanár';sec.insertBefore(heading,sec.firstChild)}var intro=heading.nextElementSibling&&heading.nextElementSibling.matches('p')?heading.nextElementSibling:sec.querySelector('p');heading.classList.add('bmi-teacher-index-toggle');heading.setAttribute('role','button');heading.setAttribute('tabindex','0');heading.setAttribute('aria-expanded','false');var marker=document.createElement('button');marker.type='button';marker.className='bmi-accordion-marker bmi-index-marker';marker.setAttribute('aria-label','Tanáraink és foglalkozásvezetőink megnyitása');marker.setAttribute('aria-expanded','false');marker.textContent='+';if(intro&&intro.parentNode)intro.parentNode.insertBefore(marker,intro.nextSibling);else heading.parentNode.insertBefore(marker,heading.nextSibling);sec.classList.add('bmi-teacher-index-collapsed');function setOpen(open){sec.classList.toggle('bmi-teacher-index-collapsed',!open);heading.setAttribute('aria-expanded',open?'true':'false');marker.setAttribute('aria-expanded',open?'true':'false');marker.setAttribute('aria-label',open?'Tanáraink és foglalkozásvezetőink bezárása':'Tanáraink és foglalkozásvezetőink megnyitása')}function toggle(e){if(e&&e.target&&e.target.closest&&e.target.closest('a'))return;setOpen(sec.classList.contains('bmi-teacher-index-collapsed'))}heading.addEventListener('click',toggle);heading.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(e)}});marker.addEventListener('click',toggle);var style=document.createElement('style');style.textContent='.bmi-teacher-index-toggle{cursor:pointer}.bmi-teacher-index-toggle:focus-visible,.bmi-index-marker:focus-visible{outline:2px solid #0071e3;outline-offset:4px;border-radius:999px}.bmi-teacher-index-collapsed .teacher-grid,.bmi-teacher-index-collapsed .teachers-grid,.bmi-teacher-index-collapsed .teacher-card{display:none!important}.bmi-index-marker{position:static!important;inset:auto!important;display:inline-flex!important;align-items:center;justify-content:center;width:48px;height:48px;margin:22px 0 4px;padding:0;border:1px solid #c7c7cc;border-radius:50%;background:#fff;color:#1d1d1f;font:400 32px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;cursor:pointer;transform:none!important;transition:transform .22s ease,background-color .22s ease}.index:not(.bmi-teacher-index-collapsed) .bmi-index-marker{transform:rotate(45deg)!important}.bmi-index-marker:hover{background:#f5f5f7}@media(max-width:700px){.bmi-index-marker{width:48px;height:48px;margin-top:20px}}';document.head.appendChild(style);if(location.hash&&document.querySelector(location.hash)&&document.querySelector(location.hash).matches('article.profile'))openTeacherIndex()}
-function normalizeUi(){removeLegacyProfilePrograms();removePartnerProgramsVisualBlock();var hero=document.querySelector('.hero .actions,.hero-actions,.hero .hero-actions');if(hero){Array.from(hero.querySelectorAll('a')).forEach(function(a){if((a.textContent||'').trim()==='magyariskola.at')a.textContent='Kezdőlap'});var historyLinks=Array.from(hero.querySelectorAll('a')).filter(function(a){return /Iskolánk története/i.test(a.textContent||'')||/hu\.wikipedia\.org\/wiki\/Bécsi_Magyar_Iskola/i.test(a.href||'')});var history=historyLinks.shift();historyLinks.forEach(function(a){a.remove()});if(!history){history=document.createElement('a');history.className='btn ghost';history.href='https://hu.wikipedia.org/wiki/Bécsi_Magyar_Iskola';history.target='_blank';history.rel='noopener external';history.textContent='Iskolánk története';var finder=Array.from(hero.querySelectorAll('a')).find(function(a){return /Foglalkozást keresek/i.test(a.textContent||'')});if(finder&&finder.nextSibling)hero.insertBefore(history,finder.nextSibling);else hero.appendChild(history)}history.dataset.schoolHistory='1'}var footer=document.querySelector('.footer .footer-grid > div:first-child');if(footer&&!footer.querySelector('.bmi-map-address')){var old='A-1010 Wien, Schwedenplatz 2.<br>Bejárat: Laurenzerberg 5 / 1. em., 8–9. ajtó';if(footer.innerHTML.indexOf(old)>=0){var full='Schwedenplatz 2 / Laurenzerberg 5, 1. em., Top 8–9, 1010 Wien, Austria';footer.innerHTML=footer.innerHTML.replace(old,'<a class="bmi-map-address" href="'+mapsUrl(full)+'" target="_blank" rel="noopener external" aria-label="Cím megnyitása a Google Mapsben">A-1010 Wien, Schwedenplatz 2.<br>Bejárat: Laurenzerberg 5 / 1. em., 8–9. ajtó ↗</a>')}}}
-function init(){normalizeUi();var cfg=window.BMI_FINDER;if(!cfg||!Array.isArray(cfg.programs))return;if(window.BMI_PROGRAM_TAXONOMY&&window.BMI_PROGRAM_TAXONOMY.apply)window.BMI_PROGRAM_TAXONOMY.apply();refreshCategories();var teachers=teacherCards();syncProfileProgramLinks(cfg,teachers);setupTeacherIndexAccordion();setupProfileAccordions();if(CATEGORIES.length!==6)return;var anchor=document.querySelector('.index#tanarok,.index[id="tanarok"],section.index');if(!anchor||document.getElementById('terulet-kereso'))return;var sec=document.createElement('section');sec.className='teacher-area-search';sec.id='terulet-kereso';sec.innerHTML='<div class="wrap"><div class="ts-head"><span class="eyebrow">Gyors kereső</span><h2>Milyen terület érdekel?</h2><p>A hat területet a 2026/27-es programkínálat alapján állítottuk össze. Egy tanár vagy foglalkozásvezető csak akkor jelenik meg itt, ha az adott területhez tényleges, aktuális program kapcsolódik.</p></div><div class="ts-cats" role="list"></div><div class="ts-results" aria-live="polite"></div></div>';anchor.parentNode.insertBefore(sec,anchor);var cats=sec.querySelector('.ts-cats'),results=sec.querySelector('.ts-results');function matchTeachers(p){return teachers.filter(function(t){return teacherMatchesProgram(t,p)})}function render(area){Array.from(cats.querySelectorAll('button')).forEach(function(b){var active=b.dataset.area===area;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false')});var programs=cfg.programs.filter(function(p){return programCategory(p)===area}),rows=[];programs.forEach(function(p){var matched=matchTeachers(p);if(!matched.length)rows.push({teacher:p.teacherContact||p.teacher||'Foglalkozásvezető',href:'',p:p});else matched.forEach(function(t){rows.push({teacher:t.name,href:t.href,p:p})})});rows.sort(function(a,b){var c=a.teacher.localeCompare(b.teacher,'hu');return c||String(a.p&&a.p.name||'').localeCompare(String(b.p&&b.p.name||''),'hu')});var cat=CATEGORIES.find(function(c){return c.id===area});if(!rows.length){results.innerHTML='<p class="ts-empty">Ehhez a területhez jelenleg nincs közzétett 2026/27-es program.</p>';return}results.innerHTML='<div class="ts-result-title">'+icon(area)+'<div><strong>'+esc(cat?cat.label:area)+'</strong><span>'+rows.length+' programkapcsolat</span></div></div><div class="ts-grid">'+rows.map(function(r){var p=r.p,location=p&&p.location?String(p.location).trim():'',locationHtml=location?'<a class="ts-map-link" href="'+esc(mapsUrl(location))+'" target="_blank" rel="noopener external" aria-label="'+esc(location)+' megnyitása a Google Mapsben">'+esc(location)+' ↗</a>':'Aktuális programoldal szerint';return '<article class="ts-card">'+(r.href?'<a class="ts-teacher-link" href="'+esc(r.href)+'" aria-label="'+esc(r.teacher)+' tanári profiljának megnyitása"><span class="ts-teacher-name">'+esc(r.teacher)+'</span><span class="ts-profile-cta">Tanári profil megnyitása →</span></a>':'<div class="ts-teacher-link is-static"><span class="ts-teacher-name">'+esc(r.teacher)+'</span><span class="ts-profile-cta">Foglalkozásvezető</span></div>')+'<a class="ts-program" href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.name)+'</a><dl><div><dt>Időpont</dt><dd>'+esc(p.when||'Aktuális programoldal szerint')+'</dd></div><div><dt>Helyszín</dt><dd>'+locationHtml+'</dd></div></dl></article>'}).join('')+'</div>'}CATEGORIES.forEach(function(a){var b=document.createElement('button');b.type='button';b.dataset.area=a.id;b.setAttribute('aria-pressed','false');b.innerHTML=icon(a.id)+'<span>'+esc(a.label)+'</span>';b.addEventListener('click',function(){render(a.id)});cats.appendChild(b)});results.innerHTML='';setupFinderAccordion(sec)}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+(() => {
+  'use strict';
+  const lang = document.documentElement.lang.split('-')[0];
+  const localized = lang !== 'hu';
+  const text = ({
+    hu: {menu:'Menü', find:'Keresés szakterület szerint', intro:'Válassz a hat terület közül. Egy tanár akkor jelenik meg, ha az adott területhez programja kapcsolódik.', empty:'Ehhez a területhez jelenleg nincs közzétett programkapcsolat.', pending:'Programkapcsolatok betöltése…', error:'A kereső most nem tölthető be. A tanári névjegyzék továbbra is használható.', details:'Tanári profil', leader:'Foglalkozásvezető', when:'Időpont', where:'Helyszín', programSource:'Az aktuális programoldalon', linked:'Kapcsolódó programok', areas:['Nyelv és kommunikáció','Alkotás és művészet','Mozgás és fejlesztés','Logika és digitális készségek','Jóllét és önismeret','Hagyomány és közösség']},
+    de: {menu:'Menü', find:'Nach Fachgebiet suchen', intro:'Wählen Sie eines der sechs Fachgebiete. Angezeigt werden Lehrkräfte mit Programmen im jeweiligen Bereich.', empty:'Für diesen Bereich sind derzeit keine Programmverknüpfungen veröffentlicht.', pending:'Programme werden geladen…', error:'Die Suche ist derzeit nicht verfügbar. Das Lehrkräfteverzeichnis bleibt geöffnet.', details:'Lehrkraftprofil', leader:'Kursleitung', when:'Zeit', where:'Ort', programSource:'Siehe Programmseite', linked:'Zugehörige Programme', areas:['Sprache und Kommunikation','Kunst und Gestaltung','Bewegung und Förderung','Logik und digitale Kompetenzen','Wohlbefinden und Selbsterfahrung','Tradition und Gemeinschaft']},
+    en: {menu:'Menu', find:'Find by area', intro:'Choose one of six areas. The results show teachers with a linked program in that area.', empty:'No program links have been published for this area yet.', pending:'Loading programs…', error:'Search is temporarily unavailable. The teacher directory is still available.', details:'Teacher profile', leader:'Program leader', when:'Time', where:'Location', programSource:'See current program page', linked:'Related programs', areas:['Language and communication','Arts and creativity','Movement and development','Logic and digital skills','Wellbeing and self-awareness','Tradition and community']}
+  })[lang] || {};
+  const root = document.querySelector('main');
+  if (!root || !text.menu) return;
+  const ids = ['nyelv','alkotas','mozgas','logika','jollet','hagyomany'];
+  const controls = new Map();
+  const bySlug = new Map();
+  let directory = null;
+  let finder = null;
+
+  function el(tag, cls, label) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (label) node.textContent = label;
+    return node;
+  }
+  function button(label, cls) {
+    const node = el('button', cls, label);
+    node.type = 'button';
+    return node;
+  }
+  function safeLink(value) {
+    try { const u = new URL(value); return u.protocol === 'https:' ? u.href : null; }
+    catch { return null; }
+  }
+  function link(label, url, cls, external = false) {
+    const a = el('a', cls, label);
+    a.href = url;
+    if (external) { a.target = '_blank'; a.rel = 'noopener external'; }
+    return a;
+  }
+  function appendDisclosure(heading, panel, open = false) {
+    const ctl = button('', 'disclosure-button');
+    const words = el('span', 'disclosure-label');
+    while (heading.firstChild) words.append(heading.firstChild);
+    const icon = el('span','disclosure-icon');
+    icon.setAttribute('aria-hidden','true');
+    ctl.append(words,icon);
+    ctl.setAttribute('aria-controls',panel.id);
+    heading.append(ctl);
+    panel.classList.add('disclosure-panel');
+    const state = {
+      ctl, panel,
+      set(value) {
+        if (!value && panel.contains(document.activeElement)) ctl.focus({preventScroll:true});
+        ctl.setAttribute('aria-expanded',String(value));
+        panel.hidden = !value;
+      }
+    };
+    state.set(open);
+    ctl.addEventListener('click',() => state.set(panel.hidden));
+    return state;
+  }
+  function setupNavigation() {
+    const head = document.querySelector('.head');
+    const nav = document.getElementById('site-nav');
+    if (!head || !nav) return;
+    const ctl = button('', 'menu-toggle');
+    ctl.setAttribute('aria-label',text.menu);
+    ctl.setAttribute('aria-controls',nav.id);
+    ctl.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    head.querySelector('.lang-switcher').after(ctl);
+    const narrow = matchMedia('(max-width:1080px)');
+    const languages = head.querySelector('.lang-switcher');
+    function update(open = false) {
+      if (narrow.matches && ctl.nextElementSibling !== nav) ctl.after(nav);
+      if (!narrow.matches && nav.nextElementSibling !== languages) languages.before(nav);
+      ctl.hidden = !narrow.matches;
+      nav.hidden = narrow.matches && !open;
+      ctl.setAttribute('aria-expanded',String(narrow.matches && open));
+    }
+    head.classList.add('nav-ready');
+    update();
+    narrow.addEventListener('change',() => {
+      if (narrow.matches && nav.contains(document.activeElement)) ctl.focus();
+      update();
+    });
+    ctl.addEventListener('click',() => update(nav.hidden));
+    nav.addEventListener('click', event => {
+      if (narrow.matches && event.target.closest('a')) {
+        update();
+        if (document.activeElement === document.body || nav.contains(document.activeElement)) ctl.focus({preventScroll:true});
+      }
+    });
+    document.addEventListener('keydown',event => {
+      if (event.key === 'Escape' && narrow.matches && !nav.hidden) {
+        update();
+        ctl.focus({preventScroll:true});
+      }
+    });
+    document.addEventListener('click',event => {
+      if (narrow.matches && !nav.hidden && !head.contains(event.target)) update();
+    });
+    const setOffset = () => document.documentElement.style.setProperty('--header-offset',head.getBoundingClientRect().height + 14 + 'px');
+    setOffset();
+    if ('ResizeObserver' in window) new ResizeObserver(setOffset).observe(head);
+  }
+  function setupTeacherIndexAccordion() {
+    const sec = document.querySelector('.index');
+    if (!sec) return;
+    const wrap = sec.querySelector('.wrap'), heading = wrap.querySelector(':scope > h2'), grid = wrap.querySelector(':scope > .teacher-grid');
+    if (!heading || !grid) return;
+    const panel = el('div');
+    panel.id = 'teacher-directory-panel';
+    grid.before(panel);
+    while (panel.nextSibling) panel.append(panel.nextSibling);
+    directory = appendDisclosure(heading,panel);
+  }
+  function setupProfileAccordions() {
+    for (const profile of document.querySelectorAll('article.profile,article.localized-profile')) {
+      const head = profile.querySelector(':scope > .profile-head');
+      const title = head?.querySelector('.profile-title'), heading = title?.querySelector('h2');
+      if (!heading || !profile.id) continue;
+      const panel = el('div','profile-panel');
+      panel.id = profile.id+'-panel';
+      head.after(panel);
+      while (panel.nextSibling) panel.append(panel.nextSibling);
+      title.querySelectorAll('.program-links').forEach(section => panel.prepend(section));
+      const control = appendDisclosure(heading,panel);
+      controls.set(profile.id,control);
+      const slug = localized ? profile.id.replace(/-details$/,'') : profile.id;
+      const card = localized ? document.getElementById(slug) : [...document.querySelectorAll('.teacher-card')].find(a => a.getAttribute('href') === '#'+slug);
+      const name = heading.textContent.trim();
+      bySlug.set(slug,{name,href:'#'+profile.id,panel, card});
+      const iconApi = window.BMI_AREA_ICONS;
+      const explicit = (card?.getAttribute('data-areas') || '').split(',').filter(Boolean);
+      if (iconApi && !localized) iconApi.decorate(title,explicit.length ? explicit : iconApi.infer((card?.textContent || '')+' '+(title.querySelector('.role')?.textContent || '')));
+    }
+  }
+  function getHash() {
+    try { return decodeURIComponent(location.hash.slice(1)); }
+    catch { return ''; }
+  }
+  function applyAnchor(scroll = true, focus = false) {
+    const id = getHash();
+    if (!id) return;
+    const target = document.getElementById(id);
+    const profile = target?.closest('article.profile,article.localized-profile');
+    const control = profile && controls.get(profile.id);
+    if (control) {
+      control.set(true);
+      if (focus) control.ctl.focus({preventScroll:true});
+      if (scroll) (target || profile).scrollIntoView({block:'start'});
+    } else if (target?.closest('.index')) {
+      directory?.set(true);
+      if (scroll) target.scrollIntoView({block:'start'});
+    } else if (id === 'terulet-kereso') {
+      finder?.set(true);
+      if (scroll) target?.scrollIntoView({block:'start'});
+    }
+  }
+  function setupAnchors() {
+    applyAnchor();
+    window.addEventListener('hashchange',() => applyAnchor());
+    document.addEventListener('click',event => {
+      const anchor = event.target.closest('a[href^="#"]');
+      if (!anchor || event.defaultPrevented) return;
+      const raw = anchor.getAttribute('href');
+      if (!raw || raw.length < 2) return;
+      let id;
+      try { id = decodeURIComponent(raw.slice(1)); } catch { return; }
+      const target = document.getElementById(id);
+      if (!target) return;
+      const profile = target.closest('article.profile,article.localized-profile');
+      if (profile) {
+        controls.get(profile.id)?.set(true);
+        requestAnimationFrame(() => { if (getHash() === id) applyAnchor(true,true); });
+      } else if (target.closest('.index')) directory?.set(true);
+      else if (id === 'terulet-kereso') finder?.set(true);
+    });
+    document.querySelector('.lang-switcher')?.addEventListener('click',event => {
+      const anchor = event.target.closest('a[lang]');
+      const id = getHash();
+      if (!anchor || !id) return;
+      const suffix = id.replace(/-details$/,'');
+      const url = new URL(anchor.href);
+      if (bySlug.has(suffix)) {
+        const cardOnly = localized && !id.endsWith('-details') && anchor.lang !== 'hu';
+        url.hash = anchor.lang === 'hu' || cardOnly ? suffix : suffix+'-details';
+      }
+      else if (id === 'tanarok' || id === 'team') url.hash = anchor.lang === 'hu' ? 'tanarok':'team';
+      else if (id === 'terulet-kereso') url.hash = id;
+      anchor.href = url.href;
+    });
+  }
+  function icon(key) {
+    const def = window.BMI_AREA_ICONS?.definitions[key];
+    const node = el('span','ts-icon');
+    node.setAttribute('aria-hidden','true');
+    if (def) node.innerHTML = '<svg viewBox="0 0 24 24">'+def[1]+'</svg>';
+    return node;
+  }
+  function setupFinderAccordion() {
+    const index = document.querySelector('.index');
+    if (!index) return null;
+    const sec = el('section','teacher-area-search');
+    sec.id = 'terulet-kereso';
+    const wrap = el('div','wrap'), head = el('div','ts-head');
+    const title = el('h2','',text.find), intro = el('p','',text.intro);
+    head.append(title,intro);
+    const panel = el('div');
+    panel.id = 'teacher-finder-panel';
+    const cats = el('div','ts-cats'), results = el('div','ts-results');
+    results.setAttribute('aria-live','polite');
+    panel.append(cats,results); wrap.append(head,panel); sec.append(wrap); index.before(sec);
+    finder = appendDisclosure(title,panel,getHash()==='terulet-kereso');
+    return {cats,results};
+  }
+  function relatedLinks(mapping) {
+    for (const [slug,person] of bySlug) {
+      if (person.panel.querySelector('.program-links')) continue;
+      const local = [...(person.card?.querySelectorAll('.teacher-program-links a') || [])];
+      const programs = local.length
+        ? local.map(a => ({url:a.href,label:a.textContent.trim()}))
+        : (mapping.get(slug) || []);
+      if (!programs.length) continue;
+      const box = el('div','program-links');
+      const list = el('div','program-link-list');
+      for (const item of programs) {
+        const url = safeLink(item.url);
+        if (url) list.append(link(item.label,url,'',true));
+      }
+      if (!list.childElementCount) continue;
+      box.append(el('strong','',text.linked),list);
+      person.panel.prepend(box);
+    }
+  }
+  const normalize = value => String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  function profileIcons(mapping) {
+    for (const [slug,person] of bySlug) {
+      const title = person.panel.previousElementSibling?.querySelector('.profile-title');
+      if (!title || title.querySelector('.bmi-area-icons')) continue;
+      const cats = [...new Set((mapping.get(slug)||[]).map(p=>p.primaryCategory6))].filter(key=>ids.includes(key)).slice(0,3);
+      if (!cats.length) continue;
+      const icons = el('span','bmi-area-icons');
+      icons.setAttribute('aria-hidden','true');
+      cats.forEach(key => { const mark = icon(key); mark.classList.add('bmi-area-icon'); mark.title = text.areas[ids.indexOf(key)]; icons.append(mark); });
+      title.append(icons);
+    }
+  }
+  function programRows(mapping) {
+    const unique = new Map(), mappedIds = new Set(), mappedUrls = new Set();
+    const current = !localized && Array.isArray(window.BMI_FINDER?.programs) ? window.BMI_FINDER.programs : [];
+    const detail = new Map(current.flatMap(p => [[p.id,p],[p.url,p]]));
+    for (const [slug,programs] of mapping) for (const p of programs) {
+      const person = bySlug.get(slug), url = safeLink(p.url);
+      if (!person || !url || !ids.includes(p.primaryCategory6)) continue;
+      const live = detail.get(p.id) || detail.get(p.url);
+      mappedIds.add(p.id); mappedUrls.add(url);
+      unique.set(slug+'|'+(p.id || url),{person,url,area:p.primaryCategory6,label:p.label,when:live?.when,where:live?.location});
+    }
+    // Preserve the live HU catalogue's additional programs without assigning them
+    // to a profile on a fuzzy substring match.
+    for (const p of current) {
+      const url = safeLink(p.url), area = p.primaryCategory6 || window.BMI_PROGRAM_TAXONOMY?.classify?.(p);
+      if (!url || mappedIds.has(p.id) || mappedUrls.has(url) || !ids.includes(area)) continue;
+      const names = [p.teacher,p.teacherContact].filter(Boolean).join(' és ');
+      const exactNames = names.replace(/\([^)]*\)/g,' ').split(/\s+és\s+|\s*;\s*|\s*\/\s*/).map(n=>normalize(n.replace(/,.*$/,'')));
+      const people = [...bySlug.values()].filter(person=>exactNames.includes(normalize(person.name)));
+      for (const person of people.length ? people : [{name:p.teacherContact || p.teacher || text.leader}]) {
+        unique.set((person.href||'external')+'|'+(p.id||url),{person,url,area,label:p.name,when:p.when,where:p.location});
+      }
+    }
+    return [...unique.values()];
+  }
+  function populateFinder(ui,rows) {
+    let area = null;
+    function render(id) {
+      area = id;
+      ui.cats.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.area===area)));
+      ui.results.replaceChildren();
+      const matches = rows.filter(r => r.area===area).sort((a,b) => a.person.name.localeCompare(b.person.name,lang) || (a.label || '').localeCompare(b.label || '',lang));
+      if (!matches.length) { ui.results.append(el('p','ts-empty',text.empty)); return; }
+      const title = el('div','ts-result-title');
+      title.append(icon(area),el('strong','',text.areas[ids.indexOf(area)]));
+      const grid = el('div','ts-grid');
+      for (const r of matches) {
+        const card = el('article','ts-card');
+        const teacher = r.person.href ? link('',r.person.href,'ts-teacher-link') : el('div','ts-teacher-link is-static');
+        teacher.append(el('span','ts-teacher-name',r.person.name),el('span','ts-profile-cta',r.person.href ? text.details+' →' : text.leader));
+        card.append(teacher,link(r.label || text.programSource,r.url,'ts-program',true));
+        const meta = el('dl');
+        for (const [label,value] of [[text.when,r.when],[text.where,r.where]]) {
+          if (!value) continue;
+          const wrapper = el('div');
+          const datum = el('dd');
+          if (label === text.where) datum.append(link(value+' ↗','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(value),'ts-map-link',true));
+          else datum.textContent = value;
+          wrapper.append(el('dt','',label),datum);
+          meta.append(wrapper);
+        }
+        if (meta.childElementCount) card.append(meta);
+        grid.append(card);
+      }
+      ui.results.append(title,grid);
+    }
+    ids.forEach((id,i) => {
+      const b = button('');
+      b.dataset.area = id;
+      b.setAttribute('aria-pressed','false');
+      b.append(icon(id),el('span','',text.areas[i]));
+      b.addEventListener('click',() => render(id));
+      ui.cats.append(b);
+    });
+    ui.results.replaceChildren();
+  }
+  function init() {
+    setupNavigation();
+    setupTeacherIndexAccordion();
+    setupProfileAccordions();
+    const ui = setupFinderAccordion();
+    setupAnchors();
+    if (!ui) return;
+    ui.results.textContent = text.pending;
+    if (window.BMI_PROGRAM_TAXONOMY?.apply) window.BMI_PROGRAM_TAXONOMY.apply();
+    fetch('/teacher-program-map.json',{credentials:'same-origin'})
+      .then(res => { if (!res.ok) throw new Error('program map'); return res.json(); })
+      .then(data => {
+        if (!data.teachers || typeof data.teachers !== 'object') throw new Error('program map');
+        const mapping = new Map(Object.entries(data.teachers).flatMap(([url,programs]) => {
+          try { const id = new URL(url).hash.slice(1); return id && Array.isArray(programs) ? [[id,programs]] : []; }
+          catch { return []; }
+        }));
+        relatedLinks(mapping);
+        profileIcons(mapping);
+        populateFinder(ui,programRows(mapping));
+      })
+      .catch(() => { relatedLinks(new Map()); ui.results.textContent = text.error; });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
 })();
