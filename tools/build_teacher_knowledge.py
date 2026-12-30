@@ -1,7 +1,17 @@
 from pathlib import Path
-import re, json, html
+import re, json, html, sys
 
 SRC=Path('index.html')
+# Generated machine files may contain deliberately enriched, verified fields and
+# curated prose. A generator maintenance release must not discard those fields.
+refresh_existing='--refresh-existing' in sys.argv[1:]
+prior_knowledge_path=Path('teacher-knowledge.json')
+prior_catalog_path=Path('teacher-catalog.jsonld')
+prior_knowledge=json.loads(prior_knowledge_path.read_text(encoding='utf-8')) if prior_knowledge_path.exists() else {}
+prior_profiles={p['id']:p for p in prior_knowledge.get('profiles',[])}
+prior_catalog=json.loads(prior_catalog_path.read_text(encoding='utf-8')) if prior_catalog_path.exists() else {}
+prior_people={p['@id']:p for p in prior_catalog.get('@graph',[]) if p.get('@type')=='Person'}
+SCHOOL='https://www.magyariskola.at/#organization'
 s=SRC.read_text(encoding='utf-8')
 
 TAG=re.compile(r'<[^>]+>')
@@ -56,6 +66,14 @@ for pid,block in re.findall(r'<article class="profile" id="([^"]+)">(.*?)</artic
         'publicSourceLinks':source_links
     })
 
+# Keep existing public-profile knowledge for unchanged identity and source URLs.
+# New profiles or deliberately changed source/program URL sets are still built
+# from the current HTML. Editorial rewording can be refreshed explicitly.
+for pos,p in enumerate(profiles):
+    previous=prior_profiles.get(p['id'])
+    if previous and not refresh_existing and previous.get('name')==p['name'] and previous.get('role')==p['role'] and all({x['url'] for x in previous.get(k,[])}=={x['url'] for x in p.get(k,[])} for k in ('programLinks','publicSourceLinks')):
+        profiles[pos]={**previous,'relationshipToBMI':{**previous['relationshipToBMI'],'organization':SCHOOL}}
+
 if len(profiles)<20:
     raise SystemExit(f'Unexpectedly few profiles: {len(profiles)}')
 
@@ -83,9 +101,18 @@ graph=[{
 for i,p in enumerate(profiles,1):
     uid=p['profileUrl']
     graph[1]['itemListElement'].append({'@type':'ListItem','position':i,'item':{'@id':uid}})
-    person={'@type':'Person','@id':uid,'name':p['name'],'jobTitle':p['role'],'description':p['summary'],'url':uid,'affiliation':{'@id':'https://www.magyariskola.at/#organization'}}
-    if p['programLinks']:
-        person['subjectOf']=[x['url'] for x in p['programLinks']]
+    existing=prior_people.get(uid,{})
+    person={**existing,'@type':'Person','@id':uid,'name':p['name'],'jobTitle':p['role'],'description':p['summary'],'url':uid,'affiliation':{'@id':SCHOOL}}
+    if not refresh_existing and existing.get('name')==p['name'] and existing.get('jobTitle')==p['role']:
+        # Preserve the vetted description and richer public media/authority fields.
+        if 'description' in existing:person['description']=existing['description']
+    urls={x['url'] for x in p['programLinks']}
+    previous_links=existing.get('subjectOf',[])
+    if not isinstance(previous_links,list):previous_links=[previous_links]
+    seen={x if isinstance(x,str) else x.get('url') or x.get('@id') for x in previous_links}
+    if urls and seen==urls:person['subjectOf']=previous_links
+    elif urls:person['subjectOf']=[x['url'] for x in p['programLinks']]
+    else:person.pop('subjectOf',None)
     graph.append(person)
 Path('teacher-catalog.jsonld').write_text(json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(f'OK: {len(profiles)} teacher/activity-leader profiles normalized')

@@ -508,14 +508,31 @@
       "@id": "https://tanarok.magyariskola.at/#kapolcsi-szabo-levente",
       "name": "Kapolcsi-Szabó Levente",
       "jobTitle": "Jazz-zongorista · zongoratanár",
-      "description": "Jazz-zongoristaként, zeneszerzőként és zongoratanárként gyerekekkel és felnőttekkel egyaránt dolgozom. Az óráimat a növendék céljaihoz és zenei ízléséhez igazítom, kezdőtől haladó szintig, klasszikus, jazz, pop és rock repertoárral.",
+      "description": "Személyre szabott egyéni zongoraoktatás gyerekeknek és felnőtteknek, kezdőtől haladó szintig; klasszikus, jazz, pop és rock repertoárral.",
       "url": "https://tanarok.magyariskola.at/#kapolcsi-szabo-levente",
+      "image": "https://tanarok.magyariskola.at/assets/levente.webp",
       "affiliation": {
         "@id": "https://www.magyariskola.at/#organization"
       },
+      "knowsAbout": [
+        "zongoraoktatás",
+        "jazz-zongora",
+        "klasszikus zongora",
+        "pop",
+        "rock",
+        "improvizáció"
+      ],
       "subjectOf": [
-        "https://programvalaszto.magyariskola.at/foglalkozasok.html#zongoraoktatas",
-        "https://www.magyariskola.at/event-details/zongoraoktatas-schwedenplatz"
+        {
+          "@type": "Course",
+          "@id": "https://programvalaszto.magyariskola.at/foglalkozasok.html#zongoraoktatas",
+          "url": "https://programvalaszto.magyariskola.at/foglalkozasok.html#zongoraoktatas"
+        },
+        {
+          "@type": "Event",
+          "@id": "https://www.magyariskola.at/event-details/zongoraoktatas-schwedenplatz",
+          "url": "https://www.magyariskola.at/event-details/zongoraoktatas-schwedenplatz"
+        }
       ]
     }
   ]
