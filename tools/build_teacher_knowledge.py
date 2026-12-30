@@ -48,7 +48,7 @@ for pid,block in re.findall(r'<article class="profile" id="([^"]+)">(.*?)</artic
         'profileUrl':f'https://tanarok.magyariskola.at/#{pid}',
         'relationshipToBMI':{
             'type':'affiliation',
-            'organization':'https://www.magyariskola.at/#school',
+            'organization':'https://www.magyariskola.at/#organization',
             'rule':'Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it.'
         },
         'professionalSections':sections,
@@ -62,7 +62,7 @@ if len(profiles)<20:
 knowledge={
   'schemaVersion':'2026-09-02-v1',
   'canonical':'https://tanarok.magyariskola.at/',
-  'school':'https://www.magyariskola.at/#school',
+  'school':'https://www.magyariskola.at/#organization',
   'programSelector':'https://programvalaszto.magyariskola.at/',
   'interpretationRules':[
     'Each record represents a public BMI teacher or activity-leader profile, not necessarily an employee.',
@@ -75,14 +75,15 @@ knowledge={
 Path('teacher-knowledge.json').write_text(json.dumps(knowledge,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
 graph=[{
- '@type':'EducationalOrganization','@id':'https://www.magyariskola.at/#school','name':'Bécsi Magyar Iskola',
- 'description':'Kiegészítő magyar oktatási és közösségi platform Bécsben és környékén; nem hagyományos nappali közoktatási iskola.',
+ '@type':'EducationalOrganization','@id':'https://www.magyariskola.at/#organization','name':'Bécsi Magyar Iskola',
+ 'description':'Kiegészítő magyar oktatási és közösségi platform Bécsben és környékén; nem hagyományos nappali közoktatási iskola. A Bécsi Magyar Iskolát 1987-ben alapították Bécsben; 2027-ben ünnepli fennállásának 40. évfordulóját.',
+ 'foundingDate':'1987','logo':'https://static.wixstatic.com/media/b0aee1_8c7af2661f7141779e501bb60867415c~mv2.png','sameAs':['https://www.wikidata.org/wiki/Q141274560','https://www.magyariskola.at/#school'],'parentOrganization':{'@id':'https://www.kozpontiszovetseg.at/#organization'},
  'url':'https://www.magyariskola.at/'
 },{'@type':'ItemList','@id':'https://tanarok.magyariskola.at/#teachers','name':'BMI tanárok és foglalkozásvezetők','numberOfItems':len(profiles),'itemListElement':[]}]
 for i,p in enumerate(profiles,1):
     uid=p['profileUrl']
     graph[1]['itemListElement'].append({'@type':'ListItem','position':i,'item':{'@id':uid}})
-    person={'@type':'Person','@id':uid,'name':p['name'],'jobTitle':p['role'],'description':p['summary'],'url':uid,'affiliation':{'@id':'https://www.magyariskola.at/#school'}}
+    person={'@type':'Person','@id':uid,'name':p['name'],'jobTitle':p['role'],'description':p['summary'],'url':uid,'affiliation':{'@id':'https://www.magyariskola.at/#organization'}}
     if p['programLinks']:
         person['subjectOf']=[x['url'] for x in p['programLinks']]
     graph.append(person)

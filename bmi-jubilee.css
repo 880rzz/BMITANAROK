@@ -1,0 +1,7 @@
+/* BMI 40th anniversary – official local artwork, no network dependency. */
+.bmi-jubilee-ribbon{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.2rem .65rem;background:linear-gradient(110deg,#f6f7ef,#fffaf0);color:#244e3c;border-bottom:1px solid #e3dfc9;padding:.55rem max(1rem,env(safe-area-inset-left));font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:clamp(.76rem,1.3vw,.91rem);line-height:1.45;text-align:center;overflow-wrap:normal}
+.bmi-jubilee-ribbon>a{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;flex-wrap:wrap;max-width:100%;color:#244e3c;text-decoration:none;font-weight:650;line-height:1.4;padding:.18rem 0;text-wrap:balance}
+.bmi-jubilee-ribbon>a:hover{text-decoration:underline}.bmi-jubilee-ribbon>a:focus-visible{outline:2px solid #244e3c;outline-offset:3px}.bmi-jubilee-ribbon small{color:#655b3b;font-size:.78em;white-space:nowrap}.bmi-jubilee-ribbon img{display:block;width:40px;height:40px;object-fit:contain;flex:none}.bmi-jubilee-ribbon time{white-space:nowrap}
+@media(max-width:390px){.bmi-jubilee-ribbon{gap:.06rem .4rem;padding:.45rem .8rem}.bmi-jubilee-ribbon small{flex-basis:100%}.bmi-jubilee-ribbon img{width:32px;height:32px}}
+.brand::before{background:none!important;display:none!important}.brand .bmi-jubilee-logo{display:block;width:50px;height:50px;flex:none;object-fit:contain}
+@media(max-width:390px){.brand .bmi-jubilee-logo{width:40px;height:40px}}

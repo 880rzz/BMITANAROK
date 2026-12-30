@@ -43,7 +43,7 @@ person_data = {
     'jobTitle':'Ének-zene tanár · tanító · hangszeres pedagógus',
     'description':'A magyar nyelvet és a zenét összekapcsoló pedagógiai munkában több évtizedes tapasztalattal rendelkező tanár és foglalkozásvezető.',
     'url':uid,'image':'https://tanarok.magyariskola.at/deakne.webp',
-    'affiliation':{'@id':'https://www.magyariskola.at/#school'},
+    'affiliation':{'@id':'https://www.magyariskola.at/#organization'},
     'knowsAbout':['magyar nyelv','ének-zene','gyermekdal','zongora','tambura','gitár','ukulele','furulya','magyar irodalom','nyelvtan','közösségi zene'],
     'subjectOf':[
         'https://www.kisalfold.hu/mosonmagyarovar-es-kornyeke/2014/12/rajkaiak-zenes-adventje',

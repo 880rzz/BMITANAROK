@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2026-09-02-v1",
   "canonical": "https://tanarok.magyariskola.at/",
-  "school": "https://www.magyariskola.at/#school",
+  "school": "https://www.magyariskola.at/#organization",
   "programSelector": "https://programvalaszto.magyariskola.at/",
   "interpretationRules": [
     "Each record represents a public BMI teacher or activity-leader profile, not necessarily an employee.",
@@ -18,7 +18,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#bajka-kinga-csengele",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -65,7 +65,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#horanyi-bori",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -99,7 +99,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#schneider-erzsebet",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -138,7 +138,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#makfalvi-rita",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -172,7 +172,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#fersztl-barnabas",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -211,7 +211,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#noszko-niki",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -250,7 +250,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#kiss-agnes",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -289,7 +289,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#boronkai-gabriella",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -332,7 +332,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#korchma-zsombor",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -371,7 +371,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#hierholcz-anna",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -414,7 +414,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#pecze-adam",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -448,7 +448,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#trencsenyi-klara",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -491,7 +491,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#falusi-dora",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -534,7 +534,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#hupczik-andrea",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -568,7 +568,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#telenko-eva",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -611,7 +611,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#varga-bernadette",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -645,7 +645,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#veres-tamas",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -684,7 +684,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#banhalmi-norbert",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -743,7 +743,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#balogh-david",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -805,7 +805,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#sipos-tibor",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -844,7 +844,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#orban-dalma",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -887,7 +887,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#egri-monika",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -930,7 +930,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#dapin-hajnalka-judit",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -973,7 +973,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#pohl-balazs",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -1020,7 +1020,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#poser-piroska-ildiko",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -1067,7 +1067,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#deakne-juhasz-eva",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
@@ -1114,7 +1114,7 @@
       "profileUrl": "https://tanarok.magyariskola.at/#kapolcsi-szabo-levente",
       "relationshipToBMI": {
         "type": "affiliation",
-        "organization": "https://www.magyariskola.at/#school",
+        "organization": "https://www.magyariskola.at/#organization",
         "rule": "Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it."
       },
       "professionalSections": [
