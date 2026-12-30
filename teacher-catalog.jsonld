@@ -4,18 +4,24 @@
     {
       "@type": "EducationalOrganization",
       "@id": "https://www.magyariskola.at/#organization",
-      "parentOrganization" : {"@id":"https://www.kozpontiszovetseg.at/#organization"},
-      "sameAs" : ["https://www.wikidata.org/wiki/Q141274560","https://www.magyariskola.at/#school"],
-      "logo" : "https://static.wixstatic.com/media/b0aee1_8c7af2661f7141779e501bb60867415c~mv2.png",
       "name": "Bécsi Magyar Iskola",
       "description": "Kiegészítő magyar oktatási és közösségi platform Bécsben és környékén; nem hagyományos nappali közoktatási iskola. A Bécsi Magyar Iskolát 1987-ben alapították Bécsben; 2027-ben ünnepli fennállásának 40. évfordulóját.",
+      "foundingDate": "1987",
+      "logo": "https://static.wixstatic.com/media/b0aee1_8c7af2661f7141779e501bb60867415c~mv2.png",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q141274560",
+        "https://www.magyariskola.at/#school"
+      ],
+      "parentOrganization": {
+        "@id": "https://www.kozpontiszovetseg.at/#organization"
+      },
       "url": "https://www.magyariskola.at/"
     },
     {
       "@type": "ItemList",
       "@id": "https://tanarok.magyariskola.at/#teachers",
       "name": "BMI tanárok és foglalkozásvezetők",
-      "numberOfItems": 26,
+      "numberOfItems": 27,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -197,6 +203,13 @@
           "position": 26,
           "item": {
             "@id": "https://tanarok.magyariskola.at/#deakne-juhasz-eva"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "item": {
+            "@id": "https://tanarok.magyariskola.at/#kapolcsi-szabo-levente"
           }
         }
       ]
@@ -495,31 +508,14 @@
       "@id": "https://tanarok.magyariskola.at/#kapolcsi-szabo-levente",
       "name": "Kapolcsi-Szabó Levente",
       "jobTitle": "Jazz-zongorista · zongoratanár",
-      "description": "Személyre szabott egyéni zongoraoktatás gyerekeknek és felnőtteknek, kezdőtől haladó szintig; klasszikus, jazz, pop és rock repertoárral.",
+      "description": "Jazz-zongoristaként, zeneszerzőként és zongoratanárként gyerekekkel és felnőttekkel egyaránt dolgozom. Az óráimat a növendék céljaihoz és zenei ízléséhez igazítom, kezdőtől haladó szintig, klasszikus, jazz, pop és rock repertoárral.",
       "url": "https://tanarok.magyariskola.at/#kapolcsi-szabo-levente",
-      "image": "https://tanarok.magyariskola.at/assets/levente.webp",
       "affiliation": {
         "@id": "https://www.magyariskola.at/#organization"
       },
-      "knowsAbout": [
-        "zongoraoktatás",
-        "jazz-zongora",
-        "klasszikus zongora",
-        "pop",
-        "rock",
-        "improvizáció"
-      ],
       "subjectOf": [
-        {
-          "@type": "Course",
-          "@id": "https://programvalaszto.magyariskola.at/foglalkozasok.html#zongoraoktatas",
-          "url": "https://programvalaszto.magyariskola.at/foglalkozasok.html#zongoraoktatas"
-        },
-        {
-          "@type": "Event",
-          "@id": "https://www.magyariskola.at/event-details/zongoraoktatas-schwedenplatz",
-          "url": "https://www.magyariskola.at/event-details/zongoraoktatas-schwedenplatz"
-        }
+        "https://programvalaszto.magyariskola.at/foglalkozasok.html#zongoraoktatas",
+        "https://www.magyariskola.at/event-details/zongoraoktatas-schwedenplatz"
       ]
     }
   ]
