@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'index.html'
+      - 'sitemap.xml'
+      - 'robots.txt'
       - 'de/index.html'
       - 'en/index.html'
       - 'impresszum.html'
@@ -74,6 +76,27 @@ jobs:
               assert not re.search(r'"@id"\s*:\s*"https://www\.magyariskola\.at/#school"',s), f'historical alias incorrectly used as a graph ID in {name}'
           js=Path('teacher-search.js').read_text(encoding='utf-8')
           assert 'setupProfileAccordions' in js and 'setupFinderAccordion' in js and 'setupTeacherIndexAccordion' in js, 'accordion contract missing'
+          # Search sitemap contains only canonical, public HTML documents.
+          from xml.etree import ElementTree as ET
+          from datetime import date
+          root=ET.parse('sitemap.xml').getroot()
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          entries=root.findall('s:url',ns)
+          routes={'https://tanarok.magyariskola.at/':'index.html','https://tanarok.magyariskola.at/de/':'de/index.html','https://tanarok.magyariskola.at/en/':'en/index.html','https://tanarok.magyariskola.at/adatvedelem.html':'adatvedelem.html','https://tanarok.magyariskola.at/impresszum.html':'impresszum.html'}
+          locs=[e.findtext('s:loc',namespaces=ns) for e in entries]
+          assert len(locs)==5 and set(locs)==set(routes), 'sitemap requires exactly 5 canonical HTML documents'
+          for e in entries:
+            loc=e.findtext('s:loc',namespaces=ns)
+            lastmod=e.findtext('s:lastmod',namespaces=ns)
+            assert lastmod and date.fromisoformat(lastmod)<=date.today(), f'invalid lastmod {loc}'
+            source=Path(routes[loc]).read_text(encoding='utf-8')
+            assert re.search(r'<link[^>]*rel="canonical"[^>]*href="'+re.escape(loc)+'"',source), f'canonical mismatch {loc}'
+            assert not re.search(r'<meta[^>]*name="robots"[^>]*content="[^"]*noindex',source,re.I), f'noindex URL in sitemap {loc}'
+          discovery='\n'.join(Path(n).read_text(encoding='utf-8') for n in ('robots.txt','ai.txt','llms.txt','llms-full.txt'))
+          for n in ['teacher-knowledge.json','teacher-program-map.json','teacher-catalog.jsonld','ai-visibility-qa.json','language-development-capabilities.json','entity.jsonld','ai.txt','llms.txt','llms-full.txt','rolunk-authority.json','education-evidence.json']:
+            assert Path(n).is_file() and 'https://tanarok.magyariskola.at/'+n in discovery, f'machine resource discovery lost: {n}'
+          assert 'Allow: /' in Path('robots.txt').read_text(encoding='utf-8'), 'crawl access changed'
+          print('PASS: 5 canonical HTML sitemap routes, current lastmod dates and 11 discoverable machine resources')
           print('STRICT TEACHER AUDIT OK: 27/27 profiles, canonical entity, no duplicate source blocks, valid program map')
           PY
 

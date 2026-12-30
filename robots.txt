@@ -6,3 +6,4 @@ Sitemap: https://tanarok.magyariskola.at/sitemap.xml
 # AI/LLM discovery
 # https://tanarok.magyariskola.at/llms.txt
 # https://tanarok.magyariskola.at/llms-full.txt
+# https://tanarok.magyariskola.at/ai.txt
