@@ -38,6 +38,19 @@ jobs:
           assert len(cards)==27, f'teacher-card count {len(cards)} != 27'
           assert len(profiles)==27, f'profile count {len(profiles)} != 27'
           assert set(cards)==set(profiles), f'card/profile mismatch: cards-only={set(cards)-set(profiles)} profiles-only={set(profiles)-set(cards)}'
+          # Verify the same 27 public teaching affiliations in every language.
+          # Profile inclusion cannot establish an employment relationship.
+          canonical='https://www.magyariskola.at/#organization'
+          for route in ['index.html','de/index.html','en/index.html']:
+            page=Path(route).read_text(encoding='utf-8')
+            assert not re.search(r'"worksFor"\s*:',page), f'unverified employment in {route}'
+            people=[]
+            for payload in re.findall(r'<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>',page,re.S):
+              data=json.loads(payload)
+              people.extend(n for n in data.get('@graph',[data]) if n.get('@type')=='Person' and ('affiliation' in n or 'worksFor' in n))
+            slugs=[n['@id'].split('#')[-1] for n in people]
+            assert len(people)==27 and set(slugs)==set(profiles), f'localized teacher identity mismatch in {route}'
+            assert all(n.get('affiliation',{}).get('@id')==canonical for n in people), f'canonical teacher affiliation missing in {route}'
           assert '<div class="programs">' not in html, 'legacy duplicate .programs block returned'
           assert 'worksFor' not in html, 'forbidden worksFor returned'
           assert not re.search(r'https://www\.magyariskola\.at/#org(?![A-Za-z0-9_-])',html), 'legacy #org returned'
