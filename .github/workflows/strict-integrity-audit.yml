@@ -12,6 +12,8 @@ on:
       - 'bmi-jubilee-green-gold.svg'
       - 'bmi-jubilee.css'
       - 'tools/browser-jubilee.mjs'
+      - 'tools/browser-donation.mjs'
+      - 'whatsapp-widget.js'
       - 'teacher-search.js'
       - 'teacher-search.css'
       - 'teacher-knowledge.json'
@@ -111,3 +113,4 @@ jobs:
           trap 'kill $server_pid 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           BMI_TEACHER=1 E2E_BASE=http://127.0.0.1:4173 node tools/browser-jubilee.mjs
+          E2E_BASE=http://127.0.0.1:4173 node tools/browser-donation.mjs
