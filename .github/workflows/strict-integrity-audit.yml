@@ -3,6 +3,13 @@ on:
   push:
     paths:
       - 'index.html'
+      - 'de/index.html'
+      - 'en/index.html'
+      - 'impresszum.html'
+      - 'adatvedelem.html'
+      - 'bmi-jubilee-green-gold.svg'
+      - 'bmi-jubilee.css'
+      - 'tools/browser-jubilee.mjs'
       - 'teacher-search.js'
       - 'teacher-search.css'
       - 'teacher-knowledge.json'
@@ -17,7 +24,7 @@ permissions:
   contents: read
 jobs:
   audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Validate teacher source and knowledge graph
@@ -33,7 +40,9 @@ jobs:
           assert set(cards)==set(profiles), f'card/profile mismatch: cards-only={set(cards)-set(profiles)} profiles-only={set(profiles)-set(cards)}'
           assert '<div class="programs">' not in html, 'legacy duplicate .programs block returned'
           assert 'worksFor' not in html, 'forbidden worksFor returned'
-          assert 'https://www.magyariskola.at/#org' not in html, 'legacy #org returned'
+          assert not re.search(r'https://www\.magyariskola\.at/#org(?![A-Za-z0-9_-])',html), 'legacy #org returned'
+          assert 'https://www.magyariskola.at/#organization' in html, 'canonical BMI identity missing'
+          assert not re.search(r'"@id"\s*:\s*"https://www\.magyariskola\.at/#school"',html), 'historical alias incorrectly used as a graph ID'
           assert 'Partnerprogramjaink egy helyen' not in html and 'BMI Partner Programok' not in html, 'obsolete partner-program visual block returned'
           data=json.loads(Path('teacher-program-map.json').read_text(encoding='utf-8'))
           mapping=data.get('teachers',data)
@@ -48,8 +57,21 @@ jobs:
             if Path(name).exists():
               s=Path(name).read_text(encoding='utf-8')
               assert 'worksFor' not in s, f'forbidden worksFor in {name}'
-              assert 'https://www.magyariskola.at/#org' not in s, f'legacy #org in {name}'
+              assert not re.search(r'https://www\.magyariskola\.at/#org(?![A-Za-z0-9_-])',s), f'legacy #org in {name}'
+              assert not re.search(r'"@id"\s*:\s*"https://www\.magyariskola\.at/#school"',s), f'historical alias incorrectly used as a graph ID in {name}'
           js=Path('teacher-search.js').read_text(encoding='utf-8')
           assert 'setupProfileAccordions' in js and 'setupFinderAccordion' in js and 'setupTeacherIndexAccordion' in js, 'accordion contract missing'
           print('STRICT TEACHER AUDIT OK: 27/27 profiles, canonical entity, no duplicate source blocks, valid program map')
           PY
+
+      - name: Jubilee on every route – actual browser render
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4173 >/tmp/bmi-teacher-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill $server_pid 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          BMI_TEACHER=1 E2E_BASE=http://127.0.0.1:4173 node tools/browser-jubilee.mjs

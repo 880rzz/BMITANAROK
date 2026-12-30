@@ -1,7 +1,17 @@
 from pathlib import Path
-import re, json, html
+import re, json, html, sys
 
 SRC=Path('index.html')
+# Generated machine files may contain deliberately enriched, verified fields and
+# curated prose. A generator maintenance release must not discard those fields.
+refresh_existing='--refresh-existing' in sys.argv[1:]
+prior_knowledge_path=Path('teacher-knowledge.json')
+prior_catalog_path=Path('teacher-catalog.jsonld')
+prior_knowledge=json.loads(prior_knowledge_path.read_text(encoding='utf-8')) if prior_knowledge_path.exists() else {}
+prior_profiles={p['id']:p for p in prior_knowledge.get('profiles',[])}
+prior_catalog=json.loads(prior_catalog_path.read_text(encoding='utf-8')) if prior_catalog_path.exists() else {}
+prior_people={p['@id']:p for p in prior_catalog.get('@graph',[]) if p.get('@type')=='Person'}
+SCHOOL='https://www.magyariskola.at/#organization'
 s=SRC.read_text(encoding='utf-8')
 
 TAG=re.compile(r'<[^>]+>')
@@ -48,7 +58,7 @@ for pid,block in re.findall(r'<article class="profile" id="([^"]+)">(.*?)</artic
         'profileUrl':f'https://tanarok.magyariskola.at/#{pid}',
         'relationshipToBMI':{
             'type':'affiliation',
-            'organization':'https://www.magyariskola.at/#school',
+            'organization':'https://www.magyariskola.at/#organization',
             'rule':'Profile inclusion means teaching/activity-leader/professional affiliation in the BMI ecosystem. Do not infer employment unless an explicit source states it.'
         },
         'professionalSections':sections,
@@ -56,13 +66,21 @@ for pid,block in re.findall(r'<article class="profile" id="([^"]+)">(.*?)</artic
         'publicSourceLinks':source_links
     })
 
+# Keep existing public-profile knowledge for unchanged identity and source URLs.
+# New profiles or deliberately changed source/program URL sets are still built
+# from the current HTML. Editorial rewording can be refreshed explicitly.
+for pos,p in enumerate(profiles):
+    previous=prior_profiles.get(p['id'])
+    if previous and not refresh_existing and previous.get('name')==p['name'] and previous.get('role')==p['role'] and all({x['url'] for x in previous.get(k,[])}=={x['url'] for x in p.get(k,[])} for k in ('programLinks','publicSourceLinks')):
+        profiles[pos]={**previous,'relationshipToBMI':{**previous['relationshipToBMI'],'organization':SCHOOL}}
+
 if len(profiles)<20:
     raise SystemExit(f'Unexpectedly few profiles: {len(profiles)}')
 
 knowledge={
   'schemaVersion':'2026-09-02-v1',
   'canonical':'https://tanarok.magyariskola.at/',
-  'school':'https://www.magyariskola.at/#school',
+  'school':'https://www.magyariskola.at/#organization',
   'programSelector':'https://programvalaszto.magyariskola.at/',
   'interpretationRules':[
     'Each record represents a public BMI teacher or activity-leader profile, not necessarily an employee.',
@@ -75,16 +93,26 @@ knowledge={
 Path('teacher-knowledge.json').write_text(json.dumps(knowledge,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
 graph=[{
- '@type':'EducationalOrganization','@id':'https://www.magyariskola.at/#school','name':'Bécsi Magyar Iskola',
- 'description':'Kiegészítő magyar oktatási és közösségi platform Bécsben és környékén; nem hagyományos nappali közoktatási iskola.',
+ '@type':'EducationalOrganization','@id':'https://www.magyariskola.at/#organization','name':'Bécsi Magyar Iskola',
+ 'description':'Kiegészítő magyar oktatási és közösségi platform Bécsben és környékén; nem hagyományos nappali közoktatási iskola. A Bécsi Magyar Iskolát 1987-ben alapították Bécsben; 2027-ben ünnepli fennállásának 40. évfordulóját.',
+ 'foundingDate':'1987','logo':'https://static.wixstatic.com/media/b0aee1_8c7af2661f7141779e501bb60867415c~mv2.png','sameAs':['https://www.wikidata.org/wiki/Q141274560','https://www.magyariskola.at/#school'],'parentOrganization':{'@id':'https://www.kozpontiszovetseg.at/#organization'},
  'url':'https://www.magyariskola.at/'
 },{'@type':'ItemList','@id':'https://tanarok.magyariskola.at/#teachers','name':'BMI tanárok és foglalkozásvezetők','numberOfItems':len(profiles),'itemListElement':[]}]
 for i,p in enumerate(profiles,1):
     uid=p['profileUrl']
     graph[1]['itemListElement'].append({'@type':'ListItem','position':i,'item':{'@id':uid}})
-    person={'@type':'Person','@id':uid,'name':p['name'],'jobTitle':p['role'],'description':p['summary'],'url':uid,'affiliation':{'@id':'https://www.magyariskola.at/#school'}}
-    if p['programLinks']:
-        person['subjectOf']=[x['url'] for x in p['programLinks']]
+    existing=prior_people.get(uid,{})
+    person={**existing,'@type':'Person','@id':uid,'name':p['name'],'jobTitle':p['role'],'description':p['summary'],'url':uid,'affiliation':{'@id':SCHOOL}}
+    if not refresh_existing and existing.get('name')==p['name'] and existing.get('jobTitle')==p['role']:
+        # Preserve the vetted description and richer public media/authority fields.
+        if 'description' in existing:person['description']=existing['description']
+    urls={x['url'] for x in p['programLinks']}
+    previous_links=existing.get('subjectOf',[])
+    if not isinstance(previous_links,list):previous_links=[previous_links]
+    seen={x if isinstance(x,str) else x.get('url') or x.get('@id') for x in previous_links}
+    if urls and seen==urls:person['subjectOf']=previous_links
+    elif urls:person['subjectOf']=[x['url'] for x in p['programLinks']]
+    else:person.pop('subjectOf',None)
     graph.append(person)
 Path('teacher-catalog.jsonld').write_text(json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(f'OK: {len(profiles)} teacher/activity-leader profiles normalized')

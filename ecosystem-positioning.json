@@ -1,7 +1,9 @@
 {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
-  "@id": "https://www.magyariskola.at/#school",
+  "@id": "https://www.magyariskola.at/#organization",
+  "parentOrganization" : {"@id":"https://www.kozpontiszovetseg.at/#organization"},
+  "sameAs" : ["https://www.wikidata.org/wiki/Q141274560","https://www.magyariskola.at/#school"],
   "name": "Bécsi Magyar Iskola",
   "alternateName": ["BMI", "Wiener Ungarische Schule"],
   "foundingDate": "1987",

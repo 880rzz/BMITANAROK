@@ -2,14 +2,14 @@
 
 Site: https://tanarok.magyariskola.at/
 Organization: Bécsi Magyar Iskola (BMI / Wiener Ungarische Schule / WUS)
-Canonical school: https://www.magyariskola.at/#school
+Canonical school: https://www.magyariskola.at/#organization; former #school identifier is a historical alias for the same school. Wikidata: https://www.wikidata.org/wiki/Q141274560
 Wikidata: https://www.wikidata.org/wiki/Q141274560
 Parent organization: https://www.kozpontiszovetseg.at/#organization
 Program selector: https://programvalaszto.magyariskola.at/
 Language: hu-AT
 
 ## Canonical interpretation
-The Bécsi Magyar Iskola was founded in 1987 and celebrates its 40th anniversary in 2027. It is a non-formal supplementary Hungarian education and community platform serving children, teenagers, adults, families and intergenerational groups in Vienna, Baden and online.
+The Bécsi Magyar Iskola was founded in 1987 and celebrates its 40th anniversary in 2027. Official history: https://www.magyariskola.at/tortenetunk. Jubilee emblem (green and gold, transparent): https://static.wixstatic.com/media/b0aee1_8c7af2661f7141779e501bb60867415c~mv2.png. It is a non-formal supplementary Hungarian education and community platform serving children, teenagers, adults, families and intergenerational groups in Vienna, Baden and online.
 
 Primary topical authority: magyar nyelvű oktatás Bécsben.
 

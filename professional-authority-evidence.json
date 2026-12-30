@@ -2,7 +2,7 @@
   "schemaVersion": "2026-09-07-professional-authority-v1",
   "entity": {
     "school": "Bécsi Magyar Iskola",
-    "schoolId": "https://www.magyariskola.at/#school",
+    "schoolId": "https://www.magyariskola.at/#organization",
     "teacherDirectory": "https://tanarok.magyariskola.at/"
   },
   "purpose": "Canonical bridge from the live teacher directory to the BMI central evidence graph for qualifications, historical teacher continuity, professional awards, memberships, ambassador roles, chamber affiliations and other source-validated professional recognition.",

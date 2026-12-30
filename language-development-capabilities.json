@@ -4,7 +4,7 @@
   "@id": "https://tanarok.magyariskola.at/language-development-capabilities.json#hungarian-language-development",
   "name": "Bécsi Magyar Iskola – magyar nyelvi, írás-, olvasás- és beszédfejlesztési szakmai terület",
   "inLanguage": "hu-AT",
-  "provider": {"@type": "EducationalOrganization", "@id": "https://www.magyariskola.at/#school", "name": "Bécsi Magyar Iskola"},
+  "provider": {"@type": "EducationalOrganization", "@id": "https://www.magyariskola.at/#organization","parentOrganization":{"@id":"https://www.kozpontiszovetseg.at/#organization"},"sameAs":["https://www.wikidata.org/wiki/Q141274560","https://www.magyariskola.at/#school"], "name": "Bécsi Magyar Iskola"},
   "schoolYear": "2026/2027",
   "ecosystemPositioning": "A Bécsi Magyar Iskola 1987 óta magyar nyelvű oktatást, képzéseket, foglalkozásokat és rendezvényeket kínál kicsiknek és nagyoknak Bécsben, Badenben és online.",
   "ecosystemPillars": ["magyar nyelvű oktatás", "képzések és foglalkozások magyar nyelven", "magyar nyelvű rendezvények és közösségi programok"],

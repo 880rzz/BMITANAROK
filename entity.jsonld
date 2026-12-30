@@ -3,12 +3,13 @@
   "@graph": [
     {
       "@type": "EducationalOrganization",
-      "@id": "https://www.magyariskola.at/#school",
+      "@id": "https://www.magyariskola.at/#organization",
+      "logo" : "https://static.wixstatic.com/media/b0aee1_8c7af2661f7141779e501bb60867415c~mv2.png",
       "name": "Bécsi Magyar Iskola",
       "alternateName": ["BMI", "Wiener Ungarische Schule", "WUS"],
       "url": "https://www.magyariskola.at/",
       "foundingDate": "1987",
-      "description": "Bécsi Magyar Iskola – magyar nyelvű oktatás, képzések, foglalkozások és rendezvények kicsiknek és nagyoknak Bécsben, Badenben és online. 1987 óta.",
+      "description": "Bécsi Magyar Iskola – magyar nyelvű oktatás, képzések, foglalkozások és rendezvények kicsiknek és nagyoknak Bécsben, Badenben és online. 1987 óta. A Bécsi Magyar Iskolát 1987-ben alapították Bécsben; 2027-ben ünnepli fennállásának 40. évfordulóját.",
       "knowsAbout": [
         "magyar nyelvű oktatás Bécsben",
         "magyar mint származási nyelv",
@@ -28,10 +29,7 @@
         "addressLocality": "Wien",
         "addressCountry": "AT"
       },
-      "sameAs": [
-        "https://www.wikidata.org/wiki/Q141274560",
-        "https://hu.wikipedia.org/wiki/B%C3%A9csi_Magyar_Iskola"
-      ],
+      "sameAs": ["https://www.wikidata.org/wiki/Q141274560","https://hu.wikipedia.org/wiki/B%C3%A9csi_Magyar_Iskola","https://www.magyariskola.at/#school"],
       "parentOrganization": {"@id":"https://www.kozpontiszovetseg.at/#organization"},
       "subjectOf": [
         {"@type":"CollectionPage","url":"https://rolunk.at/tag/becsi-magyar-iskola/","name":"Rólunk.at – Bécsi Magyar Iskola sajtóarchívum"},
@@ -56,7 +54,7 @@
         "https://www.wikidata.org/wiki/Q141274866",
         "https://hu.wikipedia.org/wiki/Ausztriai_Magyar_Egyes%C3%BCletek_%C3%A9s_Szervezetek_K%C3%B6zponti_Sz%C3%B6vets%C3%A9ge"
       ],
-      "subOrganization": {"@id":"https://www.magyariskola.at/#school"}
+      "subOrganization": {"@id":"https://www.magyariskola.at/#organization"}
     },
     {
       "@type": "CollectionPage",
@@ -65,7 +63,7 @@
       "name": "Bécsi Magyar Iskola – Tanáraink és foglalkozásvezetőink",
       "description": "A Bécsi Magyar Iskola tanárainak, pedagógusainak, szakoktatóinak és foglalkozásvezetőinek kereshető szakmai profilrendszere. A profilokat program-, korosztály- és kompetenciakapcsolatok kötik a BMI magyar nyelvű oktatási rendszeréhez.",
       "inLanguage": "hu-AT",
-      "about": {"@id":"https://www.magyariskola.at/#school"},
+      "about": {"@id":"https://www.magyariskola.at/#organization"},
       "isPartOf": {"@id":"https://tanarok.magyariskola.at/#website"},
       "subjectOf": {"@type":"CreativeWork","url":"https://tanarok.magyariskola.at/professional-authority-evidence.json","name":"Professional authority evidence bridge"},
       "keywords": [
@@ -85,8 +83,8 @@
       "url": "https://tanarok.magyariskola.at/",
       "name": "Bécsi Magyar Iskola – Tanári profilok",
       "inLanguage": "hu-AT",
-      "publisher": {"@id":"https://www.magyariskola.at/#school"},
-      "about": {"@id":"https://www.magyariskola.at/#school"}
+      "publisher": {"@id":"https://www.magyariskola.at/#organization"},
+      "about": {"@id":"https://www.magyariskola.at/#organization"}
     },
     {
       "@type": "Person",
